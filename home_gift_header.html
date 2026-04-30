@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--p-dark:#554686;--p-mid:#584F77;--p-light:#8D73CD;--p-bg:#F0EDF8;--orange:#FFA300;--orange-dark:#e69200;--text:#1a1a2e;--text-muted:#888;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#E8E3F5;padding:30px;display:flex;justify-content:center;direction:rtl}
+.phone{width:375px;background:#f8f4fb;border-radius:36px;overflow:hidden;box-shadow:0 12px 40px rgba(85,70,134,0.18);border:6px solid #1a1a2e}
+.status{background:var(--p-dark);color:#fff;padding:8px 18px;display:flex;justify-content:space-between;font-size:11px;font-weight:600}
+
+/* Hero */
+.hero{background:linear-gradient(155deg,var(--p-dark) 0%,var(--p-mid) 50%,var(--p-light) 100%);padding:14px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:rgba(141,115,205,0.2)}
+
+/* Top row: موقع + هدية */
+.hero-top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.loc-pill{background:#fff;border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--p-dark)}
+.loc-dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.gift-pill{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
+.gift-pill:hover{background:rgba(255,255,255,0.25)}
+
+.hero-body{display:flex;justify-content:space-between;align-items:flex-end}
+.hero-text .big{font-size:40px;font-weight:900;color:#fff;line-height:1;text-shadow:1px 1px 0 rgba(0,0,0,0.2)}
+.hero-text .sub{font-size:13px;color:rgba(255,255,255,0.7);margin-top:4px}
+.hero-person{font-size:60px;line-height:1}
+
+/* Main */
+.main{background:#fff;border-radius:20px 20px 0 0;margin-top:-12px;position:relative;z-index:2;padding-bottom:80px}
+.sec-title{padding:14px 14px 8px;font-size:15px;font-weight:800;color:var(--text)}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 12px}
+.srv-card{border:1.5px solid var(--p-bg);border-radius:14px;padding:12px}
+.srv-icon{width:34px;height:34px;border-radius:10px;background:var(--p-bg);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px}
+.srv-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px}
+.srv-desc{font-size:9px;color:var(--text-muted);line-height:1.5;margin-bottom:8px}
+.srv-footer{display:flex;justify-content:space-between;align-items:center}
+.srv-price{font-size:14px;font-weight:800;color:var(--orange)}
+.srv-arrow{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--p-bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:#ccc}
+
+.promo-banner{margin:0 14px 12px;background:linear-gradient(135deg,var(--p-dark),var(--p-mid));border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.promo-arabic{color:#fff;font-size:17px;font-weight:900;line-height:1.2}
+.try-btn{background:#fff;color:var(--p-dark);font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;border:none;border-radius:10px;padding:9px 16px;cursor:pointer}
+
+.pkg-section{padding:0 14px}
+.pkg-card{background:#fff;border:1px solid var(--p-bg);border-radius:14px;padding:12px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.pkg-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--p-light),var(--p-dark));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;flex-shrink:0;position:relative}
+.pkg-free{position:absolute;top:-7px;right:-7px;background:#22c55e;color:#fff;font-size:7px;font-weight:700;padding:2px 5px;border-radius:6px}
+.pkg-info{flex:1;text-align:right}
+.pkg-validity{background:var(--p-bg);color:var(--p-dark);font-size:9px;font-weight:700;padding:2px 7px;border-radius:6px;display:inline-block;margin-bottom:4px}
+.pkg-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.pkg-sub{font-size:9px;color:var(--text-muted)}
+.pkg-arrow{color:#ccc;font-size:13px;flex-shrink:0}
+
+.bottom-nav{position:absolute;bottom:0;width:100%;background:#fff;border-top:1px solid var(--p-bg);display:flex;justify-content:space-around;padding:9px 0 16px}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;color:#aaa;font-weight:600;cursor:pointer;padding:4px 10px;border-radius:10px}
+.nav-item.active{color:var(--orange)}
+.nav-home{background:var(--orange);padding:7px 16px;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:8px;font-weight:700;margin-top:-14px;box-shadow:0 4px 12px rgba(255,163,0,0.35)}
+.nav-icon-s{font-size:18px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status"><span>37 5G ▪▪▪</span><span>11:11</span></div>
+
+  <div class="hero">
+    <!-- الموقع + الهدية في نفس الصف -->
+    <div class="hero-top-row">
+      <div class="gift-pill">🎁 هدية</div>
+      <div class="loc-pill"><div class="loc-dot"></div>المكتب ▾</div>
+    </div>
+    <div class="hero-body">
+      <div class="hero-text">
+        <div class="big">GOOD<br>LUCK</div>
+        <div class="sub">حظاً موفقاً 🌊</div>
+      </div>
+      <div class="hero-person">🧑‍✈️</div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="sec-title">الخدمات</div>
+    <div class="services-grid">
+      <div class="srv-card">
+        <div class="srv-icon">✨</div>
+        <div class="srv-name">التلميع الداخلي</div>
+        <div class="srv-desc">تنظيف عميق وتلميع الديكور وغسيل بالبخار</div>
+        <div class="srv-footer"><div class="srv-arrow">‹</div><div class="srv-price">٢٩٩ ﷼</div></div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🫧</div>
+        <div class="srv-name">غسلة داخلي وخارجي</div>
+        <div class="srv-desc">تنظيف شامل مع كنس المراتب ومسح الديكور</div>
+        <div class="srv-footer"><div class="srv-arrow">‹</div><div class="srv-price">٥٩.٩٥ ﷼</div></div>
+      </div>
+    </div>
+    <div class="promo-banner">
+      <button class="try-btn">جرب حظك</button>
+      <div class="promo-arabic">عجلة<br>الحظ 🎡</div>
+    </div>
+    <div class="sec-title">باقات التوفير</div>
+    <div class="pkg-section">
+      <div class="pkg-card">
+        <div class="pkg-arrow">›</div>
+        <div class="pkg-info"><div class="pkg-validity">📅 4 أشهر</div><div class="pkg-title">5 غسلات + 5 مجاناً</div><div class="pkg-sub">10 غسلات</div></div>
+        <div class="pkg-icon"><div class="pkg-free">مجانا</div>5+</div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-arrow">›</div>
+        <div class="pkg-info"><div class="pkg-validity">📅 3 أشهر</div><div class="pkg-title">3 غسلات + 2 مجاناً</div><div class="pkg-sub">5 غسلات</div></div>
+        <div class="pkg-icon"><div class="pkg-free">مجانا</div>3+</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item"><div class="nav-icon-s">👤</div>حسابي</div>
+    <div class="nav-item"><div class="nav-icon-s">🎁</div>الهدايا ♥</div>
+    <div class="nav-item"><div class="nav-icon-s">📅</div>الحجوزات</div>
+    <div class="nav-item active nav-home"><div class="nav-icon-s">🏠</div>الرئيسية</div>
+  </div>
+</div>
+</body>
+</html>

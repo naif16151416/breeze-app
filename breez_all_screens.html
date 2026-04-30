@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breez — بريز · كل الشاشات</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --purple:#72338E;--purple-mid:#8B3DAA;--purple-light:#AA6AC4;
+  --purple-bg:#F5EDF9;--purple-bg2:#EEE0F5;
+  --orange:#FFA300;--orange-dark:#E69200;
+  --text:#1A1A2E;--muted:#888;--border:#F0EDF8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#E8E0F0;direction:rtl;padding:30px}
+
+/* Page header */
+.page-title{text-align:center;margin-bottom:30px}
+.page-title h1{font-size:28px;font-weight:900;color:var(--purple)}
+.page-title p{font-size:13px;color:var(--purple-light);margin-top:6px}
+
+/* Brand bar */
+.brand-bar{display:flex;gap:14px;justify-content:center;margin-bottom:30px;background:#fff;padding:14px 20px;border-radius:18px;box-shadow:0 2px 12px rgba(114,51,142,0.1);flex-wrap:wrap}
+.swatch{display:flex;align-items:center;gap:7px}
+.sw{width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,0,0,0.08)}
+.sw-hex{font-size:11px;font-weight:700;color:var(--purple-mid)}
+
+/* Grid */
+.screens-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.screen-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.screen-label{font-size:11px;font-weight:700;color:var(--purple);background:#fff;padding:5px 14px;border-radius:20px;text-align:center}
+
+/* Phone frame */
+.phone{width:100%;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 10px 32px rgba(114,51,142,0.18);border:5px solid #111}
+.status{background:var(--purple);color:#fff;padding:7px 12px;display:flex;justify-content:space-between;font-size:9px;font-weight:600}
+.topbar{background:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.tb-title{font-size:12px;font-weight:800;color:var(--text)}
+.ph{width:26px}
+.back-btn{width:26px;height:26px;border-radius:50%;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--purple)}
+
+/* ===== SHARED COMPONENTS ===== */
+.sec-title{padding:12px 12px 7px;font-size:13px;font-weight:800;color:var(--text)}
+.nav{background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:7px 0 12px}
+.ni{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:7px;color:#aaa;font-weight:600;cursor:pointer;padding:3px 8px;border-radius:8px}
+.ni.active{color:var(--orange)}
+.ni.pill{background:var(--purple-bg);color:var(--purple)}
+.ni-icon{font-size:16px}
+.nav-home{background:var(--orange);padding:6px 14px;border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:7px;font-weight:700;margin-top:-12px;box-shadow:0 3px 10px rgba(255,163,0,0.3)}
+
+/* ===== 1. HOME ===== */
+.hero{background:linear-gradient(155deg,var(--purple),var(--purple-mid),var(--purple-light));padding:12px 14px 26px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-30px;left:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;position:relative;z-index:2}
+.gift-pill{background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.3);border-radius:16px;padding:5px 10px;font-size:9px;font-weight:700;color:#fff}
+.loc-pill{background:#fff;border-radius:16px;padding:5px 10px;display:flex;align-items:center;gap:4px;font-size:9px;font-weight:700;color:var(--purple)}
+.loc-dot{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.hero-body{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2}
+.big{font-size:32px;font-weight:900;color:#fff;line-height:1;text-shadow:1px 1px 0 rgba(0,0,0,0.2)}
+.hero-person{font-size:52px;line-height:1}
+.main-white{background:#fff;border-radius:18px 18px 0 0;margin-top:-12px;position:relative;z-index:2}
+
+.srv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 10px}
+.srv{border:1.5px solid var(--border);border-radius:12px;padding:10px}
+.si{width:28px;height:28px;border-radius:8px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:6px}
+.sn{font-size:10px;font-weight:700;color:var(--text);margin-bottom:3px}
+.sd{font-size:8px;color:var(--muted);line-height:1.5;margin-bottom:7px}
+.sf{display:flex;justify-content:space-between;align-items:center}
+.sp{font-size:12px;font-weight:800;color:var(--orange)}
+.sa{width:20px;height:20px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;color:#ccc}
+
+.promo{margin:0 12px 10px;background:linear-gradient(135deg,var(--purple),var(--purple-mid));border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.promo-txt{color:#fff;font-size:14px;font-weight:900;line-height:1.2}
+.try{background:#fff;color:var(--purple);font-family:'Cairo',sans-serif;font-size:10px;font-weight:800;border:none;border-radius:8px;padding:7px 12px;cursor:pointer}
+
+/* Flash Deal */
+.flash-banner{margin:0 12px 10px;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px rgba(255,163,0,0.2)}
+.flash-bg{background:linear-gradient(135deg,#1A0A2E,#3D1A6E);padding:12px;position:relative;overflow:hidden}
+.flash-bg::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,163,0,0.07) 1px,transparent 1px);background-size:10px 10px}
+.flash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;position:relative;z-index:2}
+.flash-badge{background:var(--orange);color:#fff;font-size:8px;font-weight:900;padding:3px 9px;border-radius:12px}
+.flash-end{font-size:8px;color:rgba(255,255,255,0.6)}
+.timer-row{display:flex;align-items:center;gap:5px;margin-bottom:10px;position:relative;z-index:2}
+.t-block{display:flex;flex-direction:column;align-items:center}
+.t-num{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:5px 8px;font-size:16px;font-weight:900;color:#fff;min-width:38px;text-align:center}
+.t-lbl{font-size:7px;color:rgba(255,255,255,0.5);margin-top:2px}
+.t-sep{font-size:14px;font-weight:900;color:var(--orange);margin-bottom:10px;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.deal-row{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.deal-info .deal-name{font-size:13px;font-weight:900;color:#fff;margin-bottom:3px}
+.deal-info .deal-prices{display:flex;align-items:center;gap:8px}
+.deal-new{font-size:18px;font-weight:900;color:var(--orange)}
+.deal-old{font-size:11px;color:rgba(255,255,255,0.4);text-decoration:line-through}
+.deal-save{background:rgba(255,163,0,0.2);border:1px solid rgba(255,163,0,0.4);border-radius:6px;padding:2px 6px;font-size:8px;font-weight:700;color:var(--orange)}
+.book-now{background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:#fff;border:none;border-radius:10px;padding:9px 14px;font-family:'Cairo',sans-serif;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0}
+.flash-foot{background:#fff;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.prog-wrap{flex:1;background:#f0f0f0;border-radius:6px;height:5px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-dark));border-radius:6px;width:35%}
+.prog-text{font-size:8px;color:var(--muted);white-space:nowrap}
+
+.pkg-section{padding:0 12px 10px}
+.pkg{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.pi{width:46px;height:46px;background:linear-gradient(135deg,var(--purple-light),var(--purple));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;flex-shrink:0;position:relative}
+.pf{position:absolute;top:-6px;right:-6px;background:#22c55e;color:#fff;font-size:6px;font-weight:700;padding:1px 4px;border-radius:5px}
+.pinfo{flex:1;text-align:right}
+.pv{background:var(--purple-bg);color:var(--purple);font-size:8px;font-weight:700;padding:2px 6px;border-radius:5px;display:inline-block;margin-bottom:3px}
+.pt{font-size:10px;font-weight:700;color:var(--text);margin-bottom:1px}
+.ps{font-size:8px;color:var(--muted)}
+
+/* ===== 2. SERVICES ===== */
+.hero-small{background:linear-gradient(135deg,var(--purple),var(--purple-mid));padding:12px 14px 20px;position:relative;overflow:hidden}
+.hero-small::after{content:'🫧';position:absolute;left:-5px;bottom:-5px;font-size:50px;opacity:0.08}
+.search-box{margin:8px 12px;background:var(--purple-bg);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:7px;border:1px solid var(--border)}
+.search-txt{font-size:10px;color:var(--muted)}
+.filters{display:flex;gap:6px;padding:0 12px 8px;overflow:hidden}
+.fc{padding:5px 10px;border-radius:16px;font-size:9px;font-weight:700;cursor:pointer;white-space:nowrap;border:none;font-family:'Cairo',sans-serif}
+.fc.on{background:var(--purple);color:#fff}
+.fc.off{background:var(--purple-bg);color:var(--purple-mid)}
+.srv-list{padding:0 12px 10px}
+.srv-item{display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--border);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.srv-img{width:50px;height:50px;border-radius:12px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;position:relative}
+.pop-badge{position:absolute;top:-5px;right:-5px;background:var(--orange);color:#fff;font-size:6px;font-weight:900;padding:2px 5px;border-radius:5px}
+.srv-ii{flex:1;text-align:right}
+.srv-nm{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px}
+.srv-ds{font-size:8px;color:var(--muted);line-height:1.5;margin-bottom:6px}
+.srv-ft{display:flex;justify-content:space-between;align-items:center}
+.srv-pr{font-size:12px;font-weight:800;color:var(--orange)}
+.book-sm{background:var(--purple);color:#fff;border:none;border-radius:7px;padding:5px 10px;font-size:8px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer}
+.dur{background:var(--purple-bg);color:var(--purple);font-size:8px;font-weight:700;padding:2px 6px;border-radius:6px}
+
+/* ===== 3. BOOKING ===== */
+.map-a{height:100px;background:linear-gradient(135deg,#d4e8d4,#c8e0c8);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.map-grid{position:absolute;inset:0;opacity:0.2;background-image:linear-gradient(#999 1px,transparent 1px),linear-gradient(90deg,#999 1px,transparent 1px);background-size:14px 14px}
+.map-pin-e{font-size:22px;position:relative;z-index:2}
+.map-tag{position:absolute;bottom:6px;right:8px;background:#fff;border-radius:7px;padding:3px 6px;font-size:7px;font-weight:700;color:var(--purple);z-index:2}
+.cars-r{display:flex;gap:6px;padding:8px 12px;border-bottom:4px solid var(--purple-bg)}
+.car-c{flex:1;border:1.5px solid var(--purple);border-radius:9px;padding:7px;text-align:center}
+.car-c.add{border:1.5px dashed var(--purple-light);border-color:var(--purple)}
+.car-e{font-size:16px;margin-bottom:3px}
+.car-n{font-size:8px;font-weight:700;color:var(--text)}
+.car-p{font-size:7px;color:var(--muted)}
+.mo-lbl{font-size:10px;font-weight:800;color:var(--orange);text-align:right;padding:7px 12px 4px}
+.days{display:flex;gap:3px;padding:0 12px;margin-bottom:7px}
+.day{flex:1;text-align:center;padding:5px 1px;border-radius:7px;font-size:7px;color:var(--muted)}
+.day.sel{background:var(--purple);color:#fff}
+.dn{font-size:10px;font-weight:800}
+.dl{font-size:6px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 12px 10px}
+.ts{border:1px solid var(--border);border-radius:7px;padding:6px;text-align:center;font-size:8px;font-weight:600;color:#666}
+.ts.sel{background:var(--purple);color:#fff;border-color:var(--purple)}
+.ts.na{opacity:0.4;background:#f5f5f5}
+/* Extras grid */
+.extras-g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 12px 10px}
+.ex-card{border:1.5px solid var(--border);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer}
+.ex-card.added{border-color:var(--purple);background:var(--purple-bg)}
+.ex-ico{width:36px;height:36px;border-radius:10px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 5px}
+.ex-nm{font-size:9px;font-weight:700;color:var(--text);margin-bottom:3px}
+.ex-pr{font-size:9px;font-weight:800;color:var(--orange)}
+.sum-bar{background:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border)}
+.sum-lbl{font-size:9px;color:var(--muted)}
+.sum-price{font-size:16px;font-weight:900;color:var(--purple)}
+.conf-btn{background:linear-gradient(135deg,var(--purple),var(--purple-mid));color:#fff;border:none;border-radius:12px;padding:10px 20px;font-size:11px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer}
+
+/* ===== 4. BRANCHES ===== */
+.branch-card{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:10px;box-shadow:0 2px 10px rgba(114,51,142,0.07);border:1.5px solid var(--border)}
+.br-img{height:110px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:36px}
+.br-img.b1{background:linear-gradient(135deg,#1a1a2e,#2d2d4e)}
+.br-img.b2{background:linear-gradient(135deg,#1a2a1a,#2d3d2d)}
+.br-img.b3{background:linear-gradient(135deg,#2a1a1a,#3d2d2d)}
+.dist-b{position:absolute;top:8px;right:8px;background:var(--purple);color:#fff;font-size:8px;font-weight:700;padding:3px 8px;border-radius:14px;z-index:2}
+.br-logo{position:absolute;top:8px;left:8px;background:var(--purple);border-radius:8px;padding:3px 7px;font-size:8px;font-weight:900;color:#fff;z-index:2}
+.br-info{padding:10px 12px}
+.br-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.rating{font-size:9px;font-weight:700;color:var(--orange)}
+.open-b{font-size:8px;font-weight:700;padding:3px 8px;border-radius:8px}
+.open-b.open{background:#E8F5E9;color:#2E7D32}
+.open-b.closed{background:#FDECEA;color:#C62828}
+.br-title{font-size:12px;font-weight:800;color:var(--text);margin-bottom:3px}
+.br-loc{font-size:10px;color:var(--muted);margin-bottom:8px}
+.loc-btn2{width:100%;background:var(--purple);color:#fff;border:none;border-radius:10px;padding:9px;font-size:10px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+
+/* ===== 5. GIFT ===== */
+.gift-hero{background:linear-gradient(135deg,var(--purple),var(--purple-mid));padding:16px 16px 22px;text-align:center;position:relative;overflow:hidden}
+.gift-hero::before{content:'';position:absolute;top:-20px;left:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.07)}
+.g-ico-w{width:54px;height:54px;background:rgba(255,255,255,0.15);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px;border:1.5px solid rgba(255,255,255,0.2);position:relative;z-index:2}
+.g-title{font-size:15px;font-weight:900;color:#fff;position:relative;z-index:2;margin-bottom:3px}
+.g-sub{font-size:10px;color:rgba(255,255,255,0.75);position:relative;z-index:2}
+.g-content{background:#fff;border-radius:18px 18px 0 0;margin-top:-10px;position:relative;z-index:2;padding:12px}
+.g-label{font-size:10px;font-weight:700;color:var(--text);margin-bottom:5px}
+.ph-inp{display:flex;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px;direction:ltr}
+.ph-code{background:var(--purple-bg);padding:8px 8px;font-size:9px;font-weight:700;color:var(--purple);display:flex;align-items:center;gap:3px;border-left:1px solid var(--border)}
+.ph-f{flex:1;padding:8px;font-size:9px;color:#bbb;font-family:'Cairo',sans-serif;text-align:right;border:none;outline:none}
+.name-f{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:8px 10px;font-size:9px;font-family:'Cairo',sans-serif;color:#bbb;margin-bottom:10px;outline:none}
+.tabs-g{display:flex;gap:6px;margin-bottom:10px}
+.tg-btn{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);font-size:8px;font-family:'Cairo',sans-serif;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px}
+.tg-btn.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.tg-btn.off{background:var(--purple-bg);color:var(--purple-light)}
+.hot{background:var(--orange);color:#fff;font-size:6px;font-weight:900;padding:1px 4px;border-radius:5px}
+.g-pkg{border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.g-pi{width:44px;height:44px;background:linear-gradient(135deg,var(--purple-light),var(--purple));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;position:relative;flex-shrink:0}
+.g-pb{position:absolute;top:-5px;right:-5px;background:#22c55e;color:#fff;font-size:6px;font-weight:700;padding:1px 4px;border-radius:5px}
+.g-pi-inf{flex:1;text-align:right}
+.g-pn{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px}
+.g-pp{font-size:13px;font-weight:800;color:var(--orange)}
+.send-btn{width:100%;background:linear-gradient(135deg,var(--purple),var(--purple-mid));color:#fff;border:none;border-radius:14px;padding:13px;font-size:12px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+
+/* ===== 6. PROFILE ===== */
+.prof-hero{background:linear-gradient(155deg,var(--purple),var(--purple-mid),var(--purple-light));padding:16px 16px 30px;text-align:center;position:relative;overflow:hidden}
+.prof-hero::before{content:'';position:absolute;top:-30px;left:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.prof-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:relative;z-index:2}
+.edit-b{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);border-radius:16px;padding:5px 10px;font-size:9px;font-weight:700;color:#fff}
+.ava{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:26px;border:2.5px solid rgba(255,255,255,0.4);margin:0 auto 8px;position:relative;z-index:2}
+.prof-name{font-size:16px;font-weight:900;color:#fff;position:relative;z-index:2;margin-bottom:3px}
+.prof-stars{font-size:10px;color:rgba(255,255,255,0.75);position:relative;z-index:2}
+.prof-stats{display:flex;gap:0;position:relative;z-index:2;margin-top:12px;background:rgba(255,255,255,0.1);border-radius:14px;border:1px solid rgba(255,255,255,0.15);overflow:hidden}
+.p-stat{flex:1;padding:8px;text-align:center;border-left:1px solid rgba(255,255,255,0.15)}
+.p-stat:last-child{border-left:none}
+.p-sn{font-size:14px;font-weight:900;color:#fff}
+.p-sl{font-size:7px;color:rgba(255,255,255,0.65);margin-top:1px}
+.prof-main{background:#fff;border-radius:18px 18px 0 0;margin-top:-12px;position:relative;z-index:2;padding:10px}
+.contact-box{background:var(--purple-bg);border-radius:12px;overflow:hidden;margin-bottom:8px;border:1px solid var(--border)}
+.c-row{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-bottom:1px solid var(--border)}
+.c-row:last-child{border:none}
+.c-r{display:flex;align-items:center;gap:7px}
+.c-i{width:24px;height:24px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.c-v{font-size:9px;color:#555}
+.c-a{font-size:10px;color:#ccc}
+.m-sec{margin-bottom:8px}
+.m-sec-t{font-size:8px;font-weight:800;color:var(--muted);padding:0 3px;margin-bottom:4px}
+.m-box{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.m-row{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;border-bottom:1px solid var(--border);cursor:pointer}
+.m-row:last-child{border-bottom:none}
+.m-r{display:flex;align-items:center;gap:7px}
+.m-i{width:24px;height:24px;border-radius:7px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:12px}
+.m-l{font-size:10px;font-weight:600;color:var(--text)}
+.m-a{font-size:10px;color:#ccc}
+.logout{width:100%;background:#fff;border:1.5px solid #FDECEA;border-radius:12px;padding:11px;font-size:11px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;color:#C62828;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+
+/* ===== 7. VEHICLES ===== */
+.add-banner{margin:10px 12px;background:linear-gradient(135deg,var(--purple),var(--purple-mid));border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;position:relative;overflow:hidden}
+.add-banner::before{content:'🚗';position:absolute;left:-5px;bottom:-5px;font-size:50px;opacity:0.1}
+.ab-l .ab-t{font-size:12px;font-weight:900;color:#fff}
+.ab-l .ab-s{font-size:9px;color:rgba(255,255,255,0.7)}
+.ab-i{width:38px;height:38px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(255,255,255,0.2)}
+.car-card2{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:9px;border:1.5px solid var(--border);box-shadow:0 2px 8px rgba(114,51,142,0.06)}
+.car-card2.sel{border-color:var(--purple);background:var(--purple-bg)}
+.cc-top{padding:11px 12px;display:flex;align-items:center;gap:9px}
+.chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chk.checked{background:var(--purple);border-color:var(--purple);color:#fff;font-size:9px}
+.cc-info{flex:1;text-align:right}
+.cc-name{font-size:12px;font-weight:800;color:var(--text);margin-bottom:3px}
+.cc-plate{font-size:9px;color:var(--muted);margin-bottom:4px}
+.plate-b{background:var(--purple-bg);color:var(--purple);font-size:8px;font-weight:700;padding:2px 7px;border-radius:6px}
+.cc-type{background:#f0f0f0;color:var(--muted);font-size:8px;font-weight:700;padding:2px 7px;border-radius:6px;display:inline-block}
+.cc-emo{width:44px;height:44px;border-radius:12px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cc-foot{display:flex;border-top:1px solid var(--border)}
+.cc-btn{flex:1;padding:8px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:700;cursor:pointer;border:none;background:transparent;font-family:'Cairo',sans-serif}
+.cc-btn.ed{color:var(--purple);border-left:1px solid var(--border)}
+.cc-btn.dl{color:#C62828}
+.cc-btn.df{color:var(--orange);border-left:1px solid var(--border)}
+
+/* ===== 8. BOOKINGS ===== */
+.bk-header{background:linear-gradient(155deg,var(--purple),var(--purple-mid));padding:12px 12px 18px}
+.bk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bk-sc{background:rgba(255,255,255,0.12);border-radius:12px;padding:9px;text-align:center;border:1px solid rgba(255,255,255,0.15)}
+.bk-sn{font-size:18px;font-weight:900;color:#fff}
+.bk-sl{font-size:7px;color:rgba(255,255,255,0.65);margin-top:1px}
+.bk-tabs{background:#fff;border-bottom:1px solid var(--border);display:flex}
+.bk-tab{flex:1;padding:10px 4px;text-align:center;font-size:9px;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:3px}
+.bk-tab.active{color:var(--purple);border-bottom-color:var(--purple)}
+.bk-tc{background:var(--purple-bg);color:var(--purple);font-size:7px;font-weight:800;padding:1px 5px;border-radius:7px}
+.bk-tab.active .bk-tc{background:var(--purple);color:#fff}
+.bk-list{padding:10px 12px 80px;background:#f9f6fc;overflow-y:auto;max-height:400px}
+.b-card{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:10px;border:1.5px solid var(--border);box-shadow:0 2px 8px rgba(114,51,142,0.06)}
+.b-h{padding:11px 12px 8px;display:flex;justify-content:space-between;align-items:flex-start}
+.b-id-w{text-align:right}
+.b-id{font-size:11px;font-weight:800;color:var(--text)}
+.b-dt{font-size:8px;color:var(--muted);margin-top:2px}
+.s-b{display:inline-flex;align-items:center;gap:4px;font-size:8px;font-weight:700;padding:4px 9px;border-radius:14px}
+.s-b.pending{background:#FFF4E0;color:var(--orange)}
+.s-b.done{background:#E8F5E9;color:#2E7D32}
+.s-b.ip{background:var(--purple-bg);color:var(--purple)}
+.s-b.cancelled{background:#FDECEA;color:#C62828}
+.s-d{width:5px;height:5px;border-radius:50%}
+.s-d.pending{background:var(--orange)}
+.s-d.done{background:#2E7D32}
+.s-d.ip{background:var(--purple);animation:blink 1s infinite}
+.s-d.cancelled{background:#C62828}
+.b-body{padding:0 12px 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.b-ci{width:44px;height:44px;border-radius:12px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.b-si{flex:1;text-align:right}
+.b-sn{font-size:10px;font-weight:700;color:var(--text);margin-bottom:2px}
+.b-cn{font-size:8px;color:var(--muted)}
+.b-prog{padding:0 12px 8px}
+.prog-l{display:flex;justify-content:space-between;font-size:8px;margin-bottom:4px}
+.prog-l .pct{color:var(--purple);font-weight:800}
+.prog-b{height:5px;background:#f0f0f0;border-radius:6px;overflow:hidden}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--purple),var(--purple-light));border-radius:6px}
+.b-foot{background:var(--purple-bg);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.b-price{font-size:13px;font-weight:900;color:var(--purple);white-space:nowrap}
+.b-btns{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.bb{border:none;border-radius:8px;padding:6px 10px;font-size:8px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;white-space:nowrap}
+.bb.primary{background:var(--purple);color:#fff}
+.bb.orange{background:var(--orange);color:#fff}
+.bb.outline{background:#fff;color:var(--purple);border:1px solid var(--purple)}
+.bb.danger{background:#fff;color:#C62828;border:1px solid #FDECEA}
+.reorder{background:linear-gradient(135deg,var(--orange),var(--orange-dark));margin:0 0 8px;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.ro-t{font-size:10px;font-weight:800;color:#fff}
+.ro-s{font-size:8px;color:rgba(255,255,255,0.8);margin-top:1px}
+.ro-i{width:30px;height:30px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+
+/* ===== 9. WALLET ===== */
+.wallet-content{padding:14px 14px 90px;background:#f9f6fc;display:flex;flex-direction:column;gap:12px}
+.bal-card{background:linear-gradient(135deg,var(--purple),var(--purple-mid),var(--purple-light));border-radius:20px;padding:18px;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(114,51,142,0.25)}
+.bal-card::before{content:'';position:absolute;top:-30px;left:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.07)}
+.bal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;position:relative;z-index:2}
+.bal-lbl{font-size:9px;color:rgba(255,255,255,0.7);margin-bottom:4px}
+.bal-amt{font-size:28px;font-weight:900;color:#fff;line-height:1}
+.bal-sub{font-size:8px;color:rgba(255,255,255,0.55);margin-top:3px}
+.wal-ico{width:40px;height:40px;background:rgba(255,255,255,0.18);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(255,255,255,0.2)}
+.bal-stats{display:flex;gap:6px;position:relative;z-index:2}
+.bs{flex:1;background:rgba(255,255,255,0.12);border-radius:10px;padding:8px;text-align:center;border:1px solid rgba(255,255,255,0.15)}
+.bs-n{font-size:11px;font-weight:900;color:#fff}
+.bs-l{font-size:7px;color:rgba(255,255,255,0.65);margin-top:1px}
+.charge-btn2{width:100%;margin-top:12px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:10px;font-size:11px;font-weight:800;color:#fff;font-family:'Cairo',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:2}
+.gift-card2{background:linear-gradient(135deg,var(--orange),var(--orange-dark));border-radius:20px;padding:18px;position:relative;overflow:hidden;box-shadow:0 6px 20px rgba(255,163,0,0.25)}
+.gift-card2::before{content:'';position:absolute;top:-30px;left:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.08)}
+.gift-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;position:relative;z-index:2}
+.g-amts{display:flex;gap:8px;position:relative;z-index:2}
+.ga{flex:1;background:rgba(255,255,255,0.18);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.2)}
+.ga-l{font-size:9px;color:rgba(255,255,255,0.75);margin-bottom:4px}
+.ga-n{font-size:17px;font-weight:900;color:#fff}
+.gift-btn2{width:100%;margin-top:12px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:12px;padding:10px;font-size:11px;font-weight:800;color:#fff;font-family:'Cairo',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;position:relative;z-index:2}
+.actions-w{background:#fff;border-radius:16px;padding:14px}
+.act-t{font-size:11px;font-weight:800;color:var(--text);margin-bottom:10px}
+.act-r{display:flex;gap:8px}
+.act-i{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.act-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.act-ico.ch{background:linear-gradient(135deg,#E8F5E9,#C8E6C9)}
+.act-ico.snd{background:var(--purple-bg)}
+.act-ico.gft{background:linear-gradient(135deg,#FFF4D6,#FFE8A0)}
+.act-ico.his{background:linear-gradient(135deg,#EDF5F9,#D5E8F5)}
+.act-lbl{font-size:8px;font-weight:700;color:var(--text)}
+
+/* ===== 10. PKG DETAILS ===== */
+.pkg-hero2{background:linear-gradient(135deg,var(--purple),var(--purple-mid));padding:18px 16px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.pkg-hero2::before{content:'';position:absolute;top:-20px;left:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.ph2-info{position:relative;z-index:2}
+.ph2-t{font-size:17px;font-weight:900;color:#fff;margin-bottom:4px}
+.ph2-s{font-size:10px;color:rgba(255,255,255,0.75)}
+.ph2-box{width:68px;height:68px;background:rgba(255,255,255,0.18);border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;border:1.5px solid rgba(255,255,255,0.25);flex-shrink:0}
+.ph2-num{font-size:22px;font-weight:900;color:#fff}
+.ph2-badge{position:absolute;top:-6px;right:-6px;background:#22c55e;color:#fff;font-size:7px;font-weight:700;padding:2px 6px;border-radius:7px}
+.prog-sec{background:#fff;padding:12px;border-bottom:5px solid var(--purple-bg)}
+.ps-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ps-t{font-size:11px;font-weight:800;color:var(--text)}
+.ps-c{font-size:10px;font-weight:800;color:var(--purple)}
+.ps-bar{height:8px;background:var(--purple-bg);border-radius:8px;overflow:hidden;margin-bottom:6px}
+.ps-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--purple-light));border-radius:8px;width:30%}
+.ps-steps{display:flex;justify-content:space-between}
+.step{display:flex;flex-direction:column;align-items:center;gap:2px}
+.sd2{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;border:2px solid var(--border)}
+.sd2.done{background:var(--purple);border-color:var(--purple);color:#fff}
+.sd2.cur{background:var(--orange);border-color:var(--orange);color:#fff;font-size:7px}
+.sd2.up{background:#fff;color:var(--muted);font-size:7px}
+.step-l{font-size:6px;color:var(--muted)}
+.sec2{background:#fff;padding:12px;border-bottom:5px solid var(--purple-bg)}
+.sec2-t{font-size:12px;font-weight:800;color:var(--text);margin-bottom:10px}
+.pr-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+.pr-row:last-child{border-bottom:none}
+.pr-l{font-size:10px;color:var(--muted)}
+.pr-v{font-size:11px;font-weight:700;color:var(--text)}
+.pr-v.tot{font-size:14px;font-weight:900;color:var(--purple)}
+.pay-sec{background:#fff;padding:12px}
+.pay-row2{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.pay-row2:last-child{border-bottom:none}
+.pr-right{display:flex;align-items:center;gap:8px}
+.radio2{width:17px;height:17px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.radio2.sel{border-color:var(--orange);background:var(--orange)}
+.radio2.sel::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff;display:block}
+.pay-l{font-size:10px;font-weight:700;color:var(--text)}
+.pay-s{font-size:8px;color:var(--muted)}
+.pay-badge2{font-size:8px;font-weight:800;padding:2px 7px;border-radius:6px;color:#fff}
+.pb-ap{background:#000}.pb-v{background:#1A1F71}.pb-tb{background:#3D9970}.pb-tm{background:linear-gradient(135deg,#f97316,#ef4444)}
+.pay-btn2{background:var(--purple);color:#fff;width:100%;padding:13px;font-size:12px;font-weight:800;font-family:'Cairo',sans-serif;border:none;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+
+/* ===== 11. LOCATION PERMISSION ===== */
+.loc-screen{min-height:580px;background:var(--purple-bg);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px}
+.loc-pattern{position:absolute;inset:0;pointer-events:none;opacity:0.35}
+.loc-pattern svg{width:100%;height:100%}
+.lc1{position:absolute;top:-40px;left:-40px;width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,rgba(114,51,142,0.1),rgba(170,106,196,0.07));border:1px solid rgba(114,51,142,0.08)}
+.lc2{position:absolute;bottom:-60px;right:-50px;width:180px;height:180px;border-radius:50%;background:linear-gradient(135deg,rgba(255,163,0,0.07),rgba(114,51,142,0.04));border:1px solid rgba(255,163,0,0.08)}
+.loc-ico-wrap{position:relative;z-index:2;margin-bottom:22px}
+.loc-ico-outer{width:90px;height:90px;border-radius:26px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(255,163,0,0.32);position:relative}
+.loc-ico-outer::before{content:'';position:absolute;inset:-8px;border-radius:32px;background:rgba(255,163,0,0.1);z-index:-1}
+.loc-e{font-size:42px;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.12))}
+.loc-content{position:relative;z-index:2;text-align:center;margin-bottom:22px}
+.loc-title{font-size:17px;font-weight:900;color:var(--text);line-height:1.5;margin-bottom:10px}
+.loc-title span{color:var(--purple)}
+.loc-desc{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:10px}
+.loc-note{font-size:10px;font-weight:700;color:var(--text);background:#fff;padding:8px 12px;border-radius:10px;border:1px solid rgba(114,51,142,0.1)}
+.loc-feats{display:flex;gap:8px;margin-bottom:22px;position:relative;z-index:2;width:100%}
+.lf{flex:1;background:#fff;border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 2px 8px rgba(114,51,142,0.07);border:1px solid rgba(114,51,142,0.05)}
+.lf-i{font-size:18px;margin-bottom:4px}
+.lf-t{font-size:8px;font-weight:700;color:var(--text);line-height:1.4}
+.loc-btns{width:100%;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+.allow-btn2{width:100%;background:linear-gradient(135deg,var(--purple),var(--purple-mid));color:#fff;border:none;border-radius:14px;padding:13px;font-size:12px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 5px 16px rgba(114,51,142,0.28)}
+.skip-btn2{width:100%;background:transparent;color:var(--muted);border:1.5px solid #e0e0e0;border-radius:14px;padding:11px;font-size:11px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="page-title">
+  <h1>BREEZE — بريز 💜</h1>
+  <p>جميع الشاشات · هوية رسمية كاملة</p>
+</div>
+
+<div class="brand-bar">
+  <div class="swatch"><div class="sw" style="background:#72338E"></div><div class="sw-hex">#72338E</div></div>
+  <div class="swatch"><div class="sw" style="background:#8B3DAA"></div><div class="sw-hex">#8B3DAA</div></div>
+  <div class="swatch"><div class="sw" style="background:#AA6AC4"></div><div class="sw-hex">#AA6AC4</div></div>
+  <div class="swatch"><div class="sw" style="background:#FFA300"></div><div class="sw-hex">#FFA300</div></div>
+  <div class="swatch"><div class="sw" style="background:#F5EDF9"></div><div class="sw-hex">BG</div></div>
+</div>
+
+<div class="screens-grid">
+
+<!-- ===== 1. HOME ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">🏠 الرئيسية</div>
+  <div class="phone">
+    <div class="status"><span>37 5G</span><span>11:11</span></div>
+    <div class="hero">
+      <div class="hero-top">
+        <div class="gift-pill">🎁 هدية</div>
+        <div class="loc-pill"><div class="loc-dot"></div>المكتب ▾</div>
+      </div>
+      <div class="hero-body">
+        <div><div class="big">GOOD<br>LUCK</div><div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:4px">حظاً موفقاً 🌊</div></div>
+        <div class="hero-person">🧑‍✈️</div>
+      </div>
+    </div>
+    <div class="main-white">
+      <div class="sec-title">الخدمات</div>
+      <div class="srv-grid">
+        <div class="srv"><div class="si">✨</div><div class="sn">التلميع الداخلي</div><div class="sd">تنظيف عميق وتلميع الديكور</div><div class="sf"><div class="sa">‹</div><div class="sp">٢٩٩ ﷼</div></div></div>
+        <div class="srv"><div class="si">🫧</div><div class="sn">غسلة داخلي وخارجي</div><div class="sd">تنظيف شامل مع كنس المراتب</div><div class="sf"><div class="sa">‹</div><div class="sp">٥٩.٩٥ ﷼</div></div></div>
+      </div>
+      <!-- Flash Deal -->
+      <div class="flash-banner">
+        <div class="flash-bg">
+          <div class="flash-header">
+            <div class="flash-end">ينتهي خلال</div>
+            <div class="flash-badge">⚡ عرض اليوم</div>
+          </div>
+          <div class="timer-row">
+            <div class="t-block"><div class="t-num" id="sec">47</div><div class="t-lbl">ثانية</div></div>
+            <div class="t-sep">:</div>
+            <div class="t-block"><div class="t-num" id="min">23</div><div class="t-lbl">دقيقة</div></div>
+            <div class="t-sep">:</div>
+            <div class="t-block"><div class="t-num" id="hr">04</div><div class="t-lbl">ساعة</div></div>
+          </div>
+          <div class="deal-row">
+            <button class="book-now">احجز الآن</button>
+            <div class="deal-info">
+              <div class="deal-name">غسلة داخلي وخارجي</div>
+              <div class="deal-prices">
+                <div class="deal-save">وفّر 40%</div>
+                <div class="deal-new">٣٥ ﷼</div>
+                <div class="deal-old">٥٩.٩٥ ﷼</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flash-foot">
+          <div class="prog-text">تبقى <strong>7</strong> أماكن!</div>
+          <div class="prog-wrap"><div class="prog-fill"></div></div>
+        </div>
+      </div>
+      <div class="sec-title">باقات التوفير</div>
+      <div class="pkg-section">
+        <div class="pkg"><div style="color:#ccc;font-size:10px">›</div><div class="pinfo"><div class="pv">📅 4 أشهر</div><div class="pt">5 غسلات + 5 مجاناً</div></div><div class="pi"><div class="pf">مجانا</div>5+</div></div>
+        <div class="pkg"><div style="color:#ccc;font-size:10px">›</div><div class="pinfo"><div class="pv">📅 3 أشهر</div><div class="pt">3 غسلات + 2 مجاناً</div></div><div class="pi"><div class="pf">مجانا</div>3+</div></div>
+      </div>
+    </div>
+    <div class="nav"><div class="ni"><div class="ni-icon">👤</div>حسابي</div><div class="ni"><div class="ni-icon">🎁</div>الهدايا</div><div class="ni"><div class="ni-icon">📅</div>الحجوزات</div><div class="ni active nav-home"><div class="ni-icon">🏠</div>الرئيسية</div></div>
+  </div>
+</div>
+
+<!-- ===== 2. SERVICES ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">🧹 الخدمات</div>
+  <div class="phone">
+    <div class="status"><span>37 5G</span><span>11:11</span></div>
+    <div class="hero-small">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="width:24px"></div>
+        <div style="font-size:16px;font-weight:900;color:#fff">الخدمات</div>
+        <div style="font-size:8px;color:rgba(255,255,255,0.7)">← رجوع</div>
+      </div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.7)">اختر الخدمة المناسبة</div>
+    </div>
+    <div class="search-box"><div style="font-size:12px;color:var(--muted)">🔍</div><div class="search-txt">ابحث عن خدمة...</div></div>
+    <div class="filters">
+      <button class="fc on">الكل</button>
+      <button class="fc off">غسيل</button>
+      <button class="fc off">تلميع</button>
+      <button class="fc off">بخار</button>
+    </div>
+    <div class="srv-list">
+      <div class="srv-item"><div class="srv-img">🫧<div class="pop-badge">الأكثر</div></div><div class="srv-ii"><div class="srv-nm">غسلة داخلي وخارجي</div><div class="srv-ds">تنظيف شامل مع كنس المراتب</div><div class="srv-ft"><div style="display:flex;gap:5px"><button class="book-sm">احجز</button><div class="dur">⏱ 45د</div></div><div class="srv-pr">٥٩.٩٥ ﷼</div></div></div></div>
+      <div class="srv-item"><div class="srv-img">✨</div><div class="srv-ii"><div class="srv-nm">التلميع الداخلي</div><div class="srv-ds">تنظيف عميق وتلميع الديكور</div><div class="srv-ft"><div style="display:flex;gap:5px"><button class="book-sm">احجز</button><div class="dur">⏱ 90د</div></div><div class="srv-pr">٢٩٩ ﷼</div></div></div></div>
+      <div class="srv-item"><div class="srv-img">💨</div><div class="srv-ii"><div class="srv-nm">غسيل بالبخار</div><div class="srv-ds">تنظيف عميق بالبخار</div><div class="srv-ft"><div style="display:flex;gap:5px"><button class="book-sm">احجز</button><div class="dur">⏱ 60د</div></div><div class="srv-pr">١٤٩ ﷼</div></div></div></div>
+      <div class="srv-item"><div class="srv-img">🚿</div><div class="srv-ii"><div class="srv-nm">غسيل خارجي فقط</div><div class="srv-ds">غسيل سريع وكامل للهيكل</div><div class="srv-ft"><div style="display:flex;gap:5px"><button class="book-sm">احجز</button><div class="dur">⏱ 20د</div></div><div class="srv-pr">٣٩ ﷼</div></div></div></div>
+    </div>
+    <div class="nav"><div class="ni"><div class="ni-icon">👤</div>حسابي</div><div class="ni"><div class="ni-icon">🎁</div>الهدايا</div><div class="ni pill"><div class="ni-icon">🧹</div>الخدمات</div><div class="ni active nav-home"><div class="ni-icon">🏠</div>الرئيسية</div></div>
+  </div>
+</div>
+
+<!-- ===== 3. BOOKING ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">📍 تفاصيل الحجز</div>
+  <div class="phone">
+    <div class="status"><span>🔋</span><span>٤:٤٥</span></div>
+    <div class="topbar"><div class="ph"></div><div class="tb-title">تفاصيل الحجز</div><div class="back-btn">›</div></div>
+    <div class="map-a"><div class="map-grid"></div><div class="map-pin-e">📍</div><div class="map-tag">🏠 بيتي — Twaiq</div></div>
+    <div style="padding:8px 12px;background:#fff;border-bottom:4px solid var(--purple-bg)">
+      <div style="font-size:10px;font-weight:700;color:var(--text);margin-bottom:5px">اختر السيارة</div>
+      <div class="cars-r">
+        <div class="car-c"><div class="car-e">🏎️</div><div class="car-n">بورش كايمن</div><div class="car-p">ر س م</div></div>
+        <div class="car-c add"><div class="car-e">🚗</div><div class="car-n" style="color:var(--purple)">+ أضف</div></div>
+      </div>
+    </div>
+    <div style="padding:8px 12px;background:#fff;border-bottom:4px solid var(--purple-bg)">
+      <div class="mo-lbl">أبريل / مايو</div>
+      <div class="days">
+        <div class="day"><div class="dn">٢٧</div><div class="dl">اليوم</div></div>
+        <div class="day"><div class="dn">٢٨</div><div class="dl">ثلاثاء</div></div>
+        <div class="day sel"><div class="dn">٢٩</div><div class="dl">أربعاء</div></div>
+        <div class="day"><div class="dn">٣٠</div><div class="dl">خميس</div></div>
+        <div class="day"><div class="dn">١</div><div class="dl">جمعة</div></div>
+      </div>
+    </div>
+    <div class="tg">
+      <div class="ts">9:00 AM</div><div class="ts sel">10:15 AM</div><div class="ts">11:30 AM</div>
+      <div class="ts na">12:00 PM</div><div class="ts">2:00 PM</div><div class="ts">3:15 PM</div>
+    </div>
+    <div style="padding:6px 12px 4px;font-size:11px;font-weight:800;color:var(--text);background:#fff">الخدمات الإضافية</div>
+    <div class="extras-g">
+      <div class="ex-card added"><div class="ex-ico">🔵</div><div class="ex-nm">تلميع الإطارات</div><div class="ex-pr">+٢٩ ﷼</div></div>
+      <div class="ex-card"><div class="ex-ico">🌸</div><div class="ex-nm">معطر السيارة</div><div class="ex-pr">+١٥ ﷼</div></div>
+      <div class="ex-card"><div class="ex-ico">⚙️</div><div class="ex-nm">تنظيف المحرك</div><div class="ex-pr">+٤٩ ﷼</div></div>
+    </div>
+    <div class="sum-bar">
+      <button class="conf-btn">تأكيد الحجز ✓</button>
+      <div><div class="sum-lbl">الإجمالي</div><div class="sum-price">٨٨.٩٥ ﷼</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 4. BRANCHES ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">🏪 مغاسلنا</div>
+  <div class="phone">
+    <div class="status"><span>57 5G</span><span>7:32</span></div>
+    <div class="topbar"><div class="back-btn">›</div><div class="tb-title">مغاسلنا</div><div style="font-size:16px">📍</div></div>
+    <div class="search-box" style="margin:8px 12px"><div style="font-size:12px;color:var(--muted)">🔍</div><div class="search-txt">ابحث عن فرع...</div></div>
+    <div style="padding:0 12px 8px;overflow-y:auto;max-height:480px;background:#f9f6fc">
+      <div class="branch-card">
+        <div class="br-img b1"><div style="position:absolute;inset:0;background:rgba(114,51,142,0.7)"></div><div style="position:relative;z-index:2;font-size:30px">🏭</div><div class="dist-b">📍 28 كم</div><div class="br-logo">BREEZE</div></div>
+        <div class="br-info"><div class="br-meta"><div class="rating">⭐ 4.8</div><div class="open-b open">مفتوح</div></div><div class="br-title">بريز — النزهة</div><div class="br-loc">📍 موقع مغسلة النزهة</div><button class="loc-btn2">🗺️ لوكيشن المغسلة</button></div>
+      </div>
+      <div class="branch-card">
+        <div class="br-img b2"><div style="position:absolute;inset:0;background:rgba(139,61,170,0.7)"></div><div style="position:relative;z-index:2;font-size:30px">🏗️</div><div class="dist-b">📍 23 كم</div><div class="br-logo">BREEZE</div></div>
+        <div class="br-info"><div class="br-meta"><div class="rating">⭐ 4.6</div><div class="open-b open">مفتوح</div></div><div class="br-title">بريز — التخصصي</div><div class="br-loc">📍 موقع مغسلة التخصصي</div><button class="loc-btn2">🗺️ لوكيشن المغسلة</button></div>
+      </div>
+      <div class="branch-card">
+        <div class="br-img b3"><div style="position:absolute;inset:0;background:rgba(90,40,112,0.7)"></div><div style="position:relative;z-index:2;font-size:30px">🏢</div><div class="dist-b">📍 37 كم</div><div class="br-logo">BREEZE</div></div>
+        <div class="br-info"><div class="br-meta"><div class="rating">⭐ 4.9</div><div class="open-b closed">مغلق</div></div><div class="br-title">بريز — العليا</div><div class="br-loc">📍 موقع مغسلة العليا</div><button class="loc-btn2">🗺️ لوكيشن المغسلة</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 5. GIFT ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">🎁 الهدية</div>
+  <div class="phone">
+    <div class="status"><span>🔋</span><span>٤:٤٦</span></div>
+    <div class="gift-hero">
+      <div class="g-ico-w">🎁</div>
+      <div class="g-title">أهدِ من تحب غسلة</div>
+      <div class="g-sub">أرسل باقة هدية لأي شخص</div>
+    </div>
+    <div class="g-content">
+      <div class="g-label">رقم جوال المستلم</div>
+      <div class="ph-inp"><div class="ph-code">🇸🇦 +966</div><input class="ph-f" placeholder="(0)5xxxxxxxx" readonly></div>
+      <div class="g-label">اسم المرسل (اختياري)</div>
+      <input class="name-f" placeholder="اكتب اسمك..." readonly>
+      <div class="tabs-g">
+        <div class="tg-btn off">💳 رصيد بالحفظة</div>
+        <div class="tg-btn on">🏷️ باقات التوفير <span class="hot">الأكثر</span></div>
+      </div>
+      <div class="g-label">اختر باقة</div>
+      <div class="g-pkg"><div class="g-pi-inf"><div class="g-pn">5 غسلات + 5 مجاناً</div><div class="g-pp">٢٩٩ ﷼</div></div><div class="g-pi">5+<div class="g-pb">مجانا</div></div></div>
+      <div class="g-pkg"><div class="g-pi-inf"><div class="g-pn">10 غسلات + 12 مجاناً</div><div class="g-pp">٥٩٩ ﷼</div></div><div class="g-pi" style="font-size:11px">12+<div class="g-pb">مجانا</div></div></div>
+      <button class="send-btn">إرسال الهدية 🎁</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 6. PROFILE ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">👤 حسابي</div>
+  <div class="phone">
+    <div class="status"><span>🔋</span><span>٤:٤٦</span></div>
+    <div class="prof-hero">
+      <div class="prof-top">
+        <div style="font-size:16px;color:#fff;position:relative"><span>🔔</span><div style="position:absolute;top:0;right:0;width:7px;height:7px;background:var(--orange);border-radius:50%;border:2px solid var(--purple-mid)"></div></div>
+        <div style="font-size:13px;font-weight:800;color:#fff">حسابي</div>
+        <div class="edit-b">✏️ تعديل</div>
+      </div>
+      <div class="ava">👤</div>
+      <div class="prof-name">Breeze Client</div>
+      <div class="prof-stars">⭐ 0 نقطة · عضو جديد</div>
+      <div class="prof-stats">
+        <div class="p-stat"><div class="p-sn">١٢</div><div class="p-sl">غسلة</div></div>
+        <div class="p-stat"><div class="p-sn">٣</div><div class="p-sl">باقة</div></div>
+        <div class="p-stat"><div class="p-sn">٢٥٠</div><div class="p-sl">رصيد</div></div>
+        <div class="p-stat"><div class="p-sn">٤.٨</div><div class="p-sl">تقييم</div></div>
+      </div>
+    </div>
+    <div class="prof-main">
+      <div class="contact-box">
+        <div class="c-row"><div class="c-a">‹</div><div class="c-r"><div class="c-v">إضافة البريد</div><div class="c-i">✉️</div></div></div>
+        <div class="c-row"><div class="c-a">‹</div><div class="c-r"><div class="c-v">966507222505+</div><div class="c-i">📱</div></div></div>
+      </div>
+      <div class="m-sec"><div class="m-sec-t">الخدمات والحجوزات</div><div class="m-box"><div class="m-row"><div class="m-a">‹</div><div class="m-r"><div class="m-l">سياراتي</div><div class="m-i">🚗</div></div></div><div class="m-row"><div class="m-a">‹</div><div class="m-r"><div class="m-l">الباقات</div><div class="m-i">⭐</div></div></div><div class="m-row"><div class="m-a">‹</div><div class="m-r"><div class="m-l">تفعيل الباقات</div><div class="m-i">🎟️</div></div></div></div></div>
+      <div class="m-sec"><div class="m-sec-t">المالية</div><div class="m-box"><div class="m-row"><div class="m-a">‹</div><div class="m-r"><div class="m-l">محفظتي</div><div class="m-i">👛</div></div></div><div class="m-row"><div class="m-a">‹</div><div class="m-r"><div class="m-l">الفواتير</div><div class="m-i">🧾</div></div></div><div class="m-row"><div class="m-a">‹</div><div class="m-r"><div class="m-l">أكواد الخصم</div><div class="m-i">🏷️</div></div></div></div></div>
+      <div class="m-sec"><div class="m-sec-t">الإعدادات</div><div class="m-box"><div class="m-row"><div class="m-a">‹</div><div class="m-r"><div class="m-l">الإعدادات</div><div class="m-i">⚙️</div></div></div></div></div>
+      <button class="logout">🚪 تسجيل الخروج</button>
+    </div>
+    <div class="nav"><div class="ni pill"><div class="ni-icon">👤</div>حسابي</div><div class="ni"><div class="ni-icon">🎁</div>الهدايا</div><div class="ni"><div class="ni-icon">📅</div>الحجوزات</div><div class="ni active nav-home"><div class="ni-icon">🏠</div>الرئيسية</div></div>
+  </div>
+</div>
+
+<!-- ===== 7. VEHICLES ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">🚗 سياراتي</div>
+  <div class="phone">
+    <div class="status"><span>🔋</span><span>١١:١١</span></div>
+    <div class="topbar"><div style="background:var(--purple);color:#fff;border:none;border-radius:16px;padding:5px 10px;font-size:9px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer">➕ أضف</div><div class="tb-title">سياراتي</div><div class="ph"></div></div>
+    <div style="overflow-y:auto;max-height:580px;padding-bottom:10px">
+      <div class="add-banner"><div class="ab-l"><div class="ab-t">أضف سيارة جديدة</div><div class="ab-s">سجّل سيارتك لتجربة أسهل</div></div><div class="ab-i">🚗</div></div>
+      <div style="padding:5px 12px 6px;font-size:11px;font-weight:800;color:var(--text)">سياراتي المسجلة</div>
+      <div style="padding:0 12px">
+        <div class="car-card2 sel"><div class="cc-top"><div class="chk checked">✓</div><div class="cc-info"><div class="cc-name">بورش كايمن</div><div class="cc-plate"><span class="plate-b">ر س م · ١٢٣٤</span></div><div class="cc-type">رياضية</div></div><div class="cc-emo">🏎️</div></div><div class="cc-foot"><div class="cc-btn dl">🗑️ حذف</div><div class="cc-btn df">⭐ افتراضي</div><div class="cc-btn ed">✏️ تعديل</div></div></div>
+        <div class="car-card2"><div class="cc-top"><div class="chk"></div><div class="cc-info"><div class="cc-name">تويوتا كامري</div><div class="cc-plate"><span class="plate-b">أ ب ج · ٥٦٧٨</span></div><div class="cc-type">سيدان</div></div><div class="cc-emo">🚗</div></div><div class="cc-foot"><div class="cc-btn dl">🗑️ حذف</div><div class="cc-btn df">⭐ افتراضي</div><div class="cc-btn ed">✏️ تعديل</div></div></div>
+        <div class="car-card2"><div class="cc-top"><div class="chk"></div><div class="cc-info"><div class="cc-name">لكزس LX 570</div><div class="cc-plate"><span class="plate-b">د هـ و · ٩٠١٢</span></div><div class="cc-type">SUV</div></div><div class="cc-emo">🚙</div></div><div class="cc-foot"><div class="cc-btn dl">🗑️ حذف</div><div class="cc-btn df">⭐ افتراضي</div><div class="cc-btn ed">✏️ تعديل</div></div></div>
+      </div>
+    </div>
+    <div class="nav"><div class="ni pill"><div class="ni-icon">👤</div>حسابي</div><div class="ni"><div class="ni-icon">🎁</div>الهدايا</div><div class="ni"><div class="ni-icon">📅</div>الحجوزات</div><div class="ni active nav-home"><div class="ni-icon">🏠</div>الرئيسية</div></div>
+  </div>
+</div>
+
+<!-- ===== 8. BOOKINGS ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">📋 حجوزاتي</div>
+  <div class="phone">
+    <div class="status"><span>🔋</span><span>١١:١١</span></div>
+    <div class="bk-header">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div style="width:20px"></div>
+        <div style="font-size:14px;font-weight:900;color:#fff">حجوزاتي</div>
+        <div style="font-size:16px;color:#fff;position:relative">🔔<div style="position:absolute;top:0;right:0;width:6px;height:6px;background:var(--orange);border-radius:50%;border:1.5px solid var(--purple-mid)"></div></div>
+      </div>
+      <div class="bk-stats">
+        <div class="bk-sc"><div class="bk-sn">١٢</div><div class="bk-sl">إجمالي</div></div>
+        <div class="bk-sc"><div class="bk-sn">٢</div><div class="bk-sl">نشطة</div></div>
+        <div class="bk-sc"><div class="bk-sn">٩</div><div class="bk-sl">مكتملة</div></div>
+      </div>
+    </div>
+    <div class="bk-tabs">
+      <div class="bk-tab active">النشطة <span class="bk-tc">٢</span></div>
+      <div class="bk-tab">المكتملة <span class="bk-tc">٩</span></div>
+      <div class="bk-tab">الملغاة <span class="bk-tc">١</span></div>
+    </div>
+    <div class="bk-list">
+      <div class="b-card">
+        <div class="b-h"><div class="s-b ip"><div class="s-d ip"></div>جاري الآن</div><div class="b-id-w"><div class="b-id">حجز #١٨</div><div class="b-dt">اليوم · ١٠:١٥ ص</div></div></div>
+        <div class="b-body"><div class="b-ci">🏎️</div><div class="b-si"><div class="b-sn">غسلة داخلي وخارجي</div><div class="b-cn">بورش كايمن · ر س م</div></div></div>
+        <div class="b-prog"><div class="prog-l"><span style="color:var(--muted)">جاري التنظيف</span><span class="pct">٦٠٪</span></div><div class="prog-b"><div class="prog-f" style="width:60%"></div></div></div>
+        <div class="b-foot"><div class="b-price">٥٩.٩٥ ﷼</div><div class="b-btns"><button class="bb primary">📍 تتبع البايكر</button></div></div>
+      </div>
+      <div class="b-card">
+        <div class="b-h"><div class="s-b pending"><div class="s-d pending"></div>قيد الانتظار</div><div class="b-id-w"><div class="b-id">حجز #١٦</div><div class="b-dt">٢٩ أبريل · ١٠:١٥ ص</div></div></div>
+        <div class="b-body"><div class="b-ci">🚗</div><div class="b-si"><div class="b-sn">تلميع داخلي</div><div class="b-cn">تويوتا كامري · أ ب ج</div></div></div>
+        <div class="b-foot"><div class="b-price">٢٩٩ ﷼</div><div class="b-btns"><button class="bb danger">إلغاء</button><button class="bb outline">تعديل</button></div></div>
+      </div>
+      <div class="reorder"><div class="ro-i">🔄</div><div><div class="ro-t">إعادة طلب آخر حجز</div><div class="ro-s">غسلة داخلي وخارجي · ٥٩.٩٥ ﷼</div></div></div>
+    </div>
+    <div class="nav"><div class="ni"><div class="ni-icon">👤</div>حسابي</div><div class="ni"><div class="ni-icon">🎁</div>الهدايا</div><div class="ni pill"><div class="ni-icon">📅</div>الحجوزات</div><div class="ni active nav-home"><div class="ni-icon">🏠</div>الرئيسية</div></div>
+  </div>
+</div>
+
+<!-- ===== 9. WALLET ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">👛 المحفظة</div>
+  <div class="phone">
+    <div class="status"><span>🔋</span><span>١١:١١</span></div>
+    <div class="topbar" style="background:var(--purple)"><div class="ph"></div><div class="tb-title" style="color:#fff">محفظتي</div><div class="back-btn" style="background:rgba(255,255,255,0.18);color:#fff">›</div></div>
+    <div style="overflow-y:auto;max-height:580px">
+    <div class="wallet-content">
+      <div class="bal-card">
+        <div class="bal-top"><div><div class="bal-lbl">الرصيد المتاح</div><div class="bal-amt">٢٥٠.٠٠ ﷼</div><div class="bal-sub">آخر تحديث: اليوم</div></div><div class="wal-ico">👛</div></div>
+        <div class="bal-stats"><div class="bs"><div class="bs-n">+٥٠٠</div><div class="bs-l">إجمالي الشحن</div></div><div class="bs"><div class="bs-n">-٢٥٠</div><div class="bs-l">إجمالي الصرف</div></div><div class="bs"><div class="bs-n">١٢</div><div class="bs-l">عدد العمليات</div></div></div>
+        <button class="charge-btn2">➕ شحن الرصيد</button>
+      </div>
+      <div class="gift-card2">
+        <div class="gift-top"><div><div class="bal-lbl">بطاقة الهدايا</div><div style="font-size:11px;color:rgba(255,255,255,0.7)">أرسل وأستقبل الهدايا</div></div><div class="wal-ico">🎁</div></div>
+        <div class="g-amts"><div class="ga"><div class="ga-l">هدايا مستلمة</div><div class="ga-n">٥٩.٩٥ ﷼</div></div><div class="ga"><div class="ga-l">هدايا مرسلة</div><div class="ga-n">١٤٩ ﷼</div></div></div>
+        <button class="gift-btn2">🎁 إرسال هدية جديدة</button>
+      </div>
+      <div class="actions-w">
+        <div class="act-t">إجراءات سريعة</div>
+        <div class="act-r">
+          <div class="act-i"><div class="act-ico ch">➕</div><div class="act-lbl">شحن</div></div>
+          <div class="act-i"><div class="act-ico snd">📤</div><div class="act-lbl">إرسال</div></div>
+          <div class="act-i"><div class="act-ico gft">🎁</div><div class="act-lbl">هدية</div></div>
+          <div class="act-i"><div class="act-ico his">📋</div><div class="act-lbl">السجل</div></div>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="nav"><div class="ni"><div class="ni-icon">👤</div>حسابي</div><div class="ni"><div class="ni-icon">🎁</div>الهدايا</div><div class="ni pill"><div class="ni-icon">👛</div>المحفظة</div><div class="ni active nav-home"><div class="ni-icon">🏠</div>الرئيسية</div></div>
+  </div>
+</div>
+
+<!-- ===== 10. PKG DETAILS ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">📦 تفاصيل الباقة</div>
+  <div class="phone">
+    <div class="status"><span>🔋</span><span>٤:٤٥</span></div>
+    <div class="topbar"><div class="ph"></div><div class="tb-title">تفاصيل الباقة</div><div class="back-btn">›</div></div>
+    <div style="overflow-y:auto;max-height:580px">
+      <div class="pkg-hero2"><div class="ph2-info"><div class="ph2-t">5 غسلات + 5 مجاناً</div><div class="ph2-s">10 غسلات · صلاحيتها 4 أشهر</div></div><div class="ph2-box"><div class="ph2-num">5+</div><div class="ph2-badge">مجانا</div></div></div>
+      <div class="prog-sec">
+        <div class="ps-h"><div class="ps-c">٣ / ١٠</div><div class="ps-t">تقدم الباقة</div></div>
+        <div class="ps-bar"><div class="ps-fill"></div></div>
+        <div class="ps-steps">
+          <div class="step"><div class="sd2 done">✓</div><div class="step-l">١</div></div>
+          <div class="step"><div class="sd2 done">✓</div><div class="step-l">٢</div></div>
+          <div class="step"><div class="sd2 done">✓</div><div class="step-l">٣</div></div>
+          <div class="step"><div class="sd2 cur">4</div><div class="step-l">٤</div></div>
+          <div class="step"><div class="sd2 up">5</div><div class="step-l">٥</div></div>
+          <div class="step"><div class="sd2 up">6</div><div class="step-l">٦</div></div>
+          <div class="step"><div class="sd2 up">7</div><div class="step-l">٧</div></div>
+          <div class="step"><div class="sd2 up">8</div><div class="step-l">٨</div></div>
+          <div class="step"><div class="sd2 up">9</div><div class="step-l">٩</div></div>
+          <div class="step"><div class="sd2 up">10</div><div class="step-l">١٠</div></div>
+        </div>
+      </div>
+      <div class="sec2"><div class="sec2-t">تفاصيل الدفع</div><div class="pr-row"><div class="pr-v">٢٦٠ ﷼</div><div class="pr-l">سعر الباقة</div></div><div class="pr-row"><div class="pr-v">٣٩ ﷼</div><div class="pr-l">ضريبة 15%</div></div><div class="pr-row"><div class="pr-v tot">٢٩٩ ﷼</div><div class="pr-l">الإجمالي شامل الضريبة</div></div></div>
+      <div class="pay-sec"><div class="sec2-t">طريقة الدفع</div>
+        <div class="pay-row2"><div class="pay-badge2 pb-ap"> Pay</div><div class="pr-right"><div><div class="pay-l">آبل باي</div></div><div class="radio2 sel"></div></div></div>
+        <div class="pay-row2"><div class="pay-badge2 pb-v">VISA</div><div class="pr-right"><div><div class="pay-l">البطاقة الائتمانية</div></div><div class="radio2"></div></div></div>
+        <div class="pay-row2"><div class="pay-badge2 pb-tb">tabby</div><div class="pr-right"><div><div class="pay-l">تابي</div><div class="pay-s">4 دفعات</div></div><div class="radio2"></div></div></div>
+        <div class="pay-row2"><div class="pay-badge2 pb-tm">تمارا</div><div class="pr-right"><div><div class="pay-l">تمارا</div></div><div class="radio2"></div></div></div>
+      </div>
+    </div>
+    <button class="pay-btn2"> ادفع باستخدام Pay · ٢٩٩ ﷼</button>
+  </div>
+</div>
+
+<!-- ===== 11. LOCATION ===== -->
+<div class="screen-wrap">
+  <div class="screen-label">📍 السماح بالموقع</div>
+  <div class="phone">
+    <div class="status" style="background:#fff;color:var(--text);border-bottom:0.5px solid var(--border)"><span>🔋</span><span>٤:٤٤</span></div>
+    <div class="loc-screen">
+      <div class="loc-pattern"><svg viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots2" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#72338E"/></pattern></defs><rect width="400" height="700" fill="url(#dots2)"/></svg></div>
+      <div class="lc1"></div><div class="lc2"></div>
+      <div class="loc-ico-wrap">
+        <div class="loc-ico-outer"><div class="loc-e">📍</div></div>
+      </div>
+      <div class="loc-content">
+        <div class="loc-title">للحصول على <span>تجربة أفضل</span>،<br>يرجى السماح باستخدام موقعك</div>
+        <div class="loc-desc">يتم استخدام موقعك لإظهار الباقات والخدمات المتاحة في مكانك</div>
+        <div class="loc-note">⚙️ يمكنك تغيير هذا الخيار لاحقاً في الإعدادات</div>
+      </div>
+      <div class="loc-feats">
+        <div class="lf"><div class="lf-i">🏪</div><div class="lf-t">أقرب مغسلة</div></div>
+        <div class="lf"><div class="lf-i">⚡</div><div class="lf-t">خدمة أسرع</div></div>
+        <div class="lf"><div class="lf-i">💜</div><div class="lf-t">عروض حسب موقعك</div></div>
+      </div>
+      <div class="loc-btns">
+        <button class="allow-btn2">📍 السماح باستخدام الموقع</button>
+        <button class="skip-btn2">تخطي الآن</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end screens-grid -->
+
+<script>
+// Flash deal timer
+let h=4,m=23,s=47;
+setInterval(()=>{
+  s--;if(s<0){s=59;m--;}if(m<0){m=59;h--;}if(h<0){h=4;m=59;s=59;}
+  const se=document.getElementById('sec'),me=document.getElementById('min'),he=document.getElementById('hr');
+  if(se)se.textContent=String(s).padStart(2,'0');
+  if(me)me.textContent=String(m).padStart(2,'0');
+  if(he)he.textContent=String(h).padStart(2,'0');
+},1000);
+</script>
+
+</body>
+</html>

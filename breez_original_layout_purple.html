@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --orange:#FFA300;
+  --orange-dark:#e69200;
+  --purple:#72338E;
+  --purple-light:#EDE4F3;
+  --purple-mid:#9B6BB5;
+  --purple-dark:#5a2870;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#f0f0f0;display:flex;justify-content:center;padding:20px}
+.phone{width:375px;background:#f8f4fb;border-radius:40px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.2);border:8px solid #111;position:relative}
+
+/* Status bar */
+.status{background:var(--purple-dark);color:#fff;padding:10px 20px;display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+
+/* Hero */
+.hero{position:relative;height:215px;background:linear-gradient(160deg,var(--purple-dark) 0%,var(--purple) 60%,var(--purple-mid) 100%);overflow:hidden}
+.hero-person{position:absolute;left:0;bottom:0;width:160px;height:200px;display:flex;align-items:flex-end;justify-content:center;font-size:90px}
+.hero-text{position:absolute;bottom:28px;right:18px;color:#fff;line-height:1}
+.hero-text .big{font-size:50px;font-weight:900;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.25)}
+.hero-text .arabic{font-size:18px;font-weight:700;color:rgba(255,255,255,0.75);margin-top:6px}
+.location-btn{position:absolute;top:14px;left:14px;background:#fff;border-radius:20px;padding:6px 14px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#333;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.loc-dot{width:8px;height:8px;background:var(--orange);border-radius:50%}
+
+/* Main white area */
+.main{background:#fff;border-radius:24px 24px 0 0;margin-top:-20px;position:relative;z-index:2;padding-bottom:90px}
+
+/* Services */
+.section-title{padding:18px 16px 10px;font-size:17px;font-weight:800;color:#111}
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 16px}
+.srv-card{background:#fff;border:1.5px solid #e8e0f0;border-radius:16px;padding:14px;cursor:pointer;transition:border-color 0.2s}
+.srv-card:hover{border-color:var(--purple)}
+.srv-icon{width:36px;height:36px;border-radius:10px;background:var(--purple-light);display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px}
+.srv-name{font-size:13px;font-weight:700;color:#111;margin-bottom:5px}
+.srv-desc{font-size:10px;color:#888;line-height:1.6;margin-bottom:12px}
+.srv-footer{display:flex;justify-content:space-between;align-items:center}
+.srv-price{font-size:15px;font-weight:800;color:var(--orange)}
+.srv-arrow{width:26px;height:26px;border-radius:50%;border:1.5px solid #e8e0f0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#bbb}
+
+/* Promo banner — purple instead of orange */
+.promo-banner{margin:0 16px 16px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));border-radius:18px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;cursor:pointer}
+.promo-banner::before{content:'⭐';position:absolute;top:-8px;left:16px;font-size:36px;opacity:0.2;transform:rotate(20deg)}
+.promo-banner::after{content:'✦';position:absolute;bottom:8px;left:60px;font-size:18px;opacity:0.15;color:#fff}
+.promo-right{display:flex;align-items:center;gap:8px}
+.promo-arabic{color:#fff;font-size:20px;font-weight:900;line-height:1.2;text-align:right}
+.wheel{font-size:38px}
+.try-btn{background:#fff;color:var(--purple);font-family:'Cairo',sans-serif;font-size:14px;font-weight:800;border:none;border-radius:12px;padding:10px 18px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.12)}
+
+/* Packages */
+.pkg-section{padding:0 16px}
+.pkg-card{background:#fff;border:1.5px solid #e8e0f0;border-radius:16px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color 0.2s}
+.pkg-card:hover{border-color:var(--purple)}
+.pkg-icon-box{width:64px;height:64px;background:linear-gradient(135deg,var(--purple-mid),var(--purple-dark));border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.pkg-number{font-size:22px;font-weight:900;color:#fff}
+.pkg-free-badge{position:absolute;top:-8px;right:-8px;background:#22c55e;color:#fff;font-size:8px;font-weight:700;padding:2px 6px;border-radius:8px;font-family:'Cairo',sans-serif}
+.pkg-info{flex:1;text-align:right}
+.pkg-validity{background:var(--purple-light);color:var(--purple);font-size:9px;font-weight:700;padding:3px 8px;border-radius:8px;display:inline-block;margin-bottom:5px}
+.pkg-title{font-size:13px;font-weight:700;color:#111;margin-bottom:3px}
+.pkg-subtitle{font-size:10px;color:#888}
+.pkg-arrow{color:#ccc;font-size:14px;flex-shrink:0}
+
+/* Bottom nav */
+.bottom-nav{position:absolute;bottom:0;width:100%;background:#fff;border-top:1px solid #f0f0f0;display:flex;justify-content:space-around;padding:10px 0 20px}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:#aaa;font-weight:600;font-family:'Cairo',sans-serif;cursor:pointer;padding:4px 12px;border-radius:12px}
+.nav-item.active{color:var(--orange)}
+.nav-icon{font-size:20px}
+.nav-home{background:var(--orange);padding:8px 18px;border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;font-weight:700;margin-top:-16px;box-shadow:0 4px 14px rgba(255,163,0,0.4)}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="status">
+    <span>37  5G ▪▪▪</span>
+    <span>11:11</span>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-person">🧑‍✈️</div>
+    <div class="hero-text">
+      <div class="big">GOOD<br>LUCK</div>
+      <div class="arabic">حظاً موفقاً</div>
+    </div>
+    <div class="location-btn">
+      <div class="loc-dot"></div>
+      <span>المكتب</span>
+      <span style="font-size:10px;color:#999">▾</span>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="section-title">الخدمات</div>
+    <div class="services-grid">
+      <div class="srv-card">
+        <div class="srv-icon">✨</div>
+        <div class="srv-name">التلميع الداخلي</div>
+        <div class="srv-desc">تنظيف عميق لبقع المراتب وتلميع الديكور وغسيل خارجي بالبخار</div>
+        <div class="srv-footer">
+          <div class="srv-arrow">‹</div>
+          <div class="srv-price">٢٩٩ ﷼</div>
+        </div>
+      </div>
+      <div class="srv-card">
+        <div class="srv-icon">🫧</div>
+        <div class="srv-name">غسلة (داخلي و خارجي)</div>
+        <div class="srv-desc">تنظيف داخلي و غسيل خارجي مع كنس المراتب، مسح الديكور.</div>
+        <div class="srv-footer">
+          <div class="srv-arrow">‹</div>
+          <div class="srv-price">٥٩.٩٥ ﷼</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promo banner -->
+    <div class="promo-banner">
+      <button class="try-btn">جرب حظك</button>
+      <div class="promo-right">
+        <div class="promo-arabic">عجلة<br>الحظ</div>
+        <div class="wheel">🎡</div>
+      </div>
+    </div>
+
+    <div class="section-title">باقات التوفير</div>
+    <div class="pkg-section">
+      <div class="pkg-card">
+        <div class="pkg-arrow">›</div>
+        <div class="pkg-info">
+          <div class="pkg-validity">📅 صالحية 4 أشهر</div>
+          <div class="pkg-title">5 غسلات + 5 مجاناً</div>
+          <div class="pkg-subtitle">استمتع بـ 5 غسلات + 5 مجاناً</div>
+        </div>
+        <div class="pkg-icon-box">
+          <div class="pkg-number">5+</div>
+          <div class="pkg-free-badge">مجانا</div>
+        </div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-arrow">›</div>
+        <div class="pkg-info">
+          <div class="pkg-validity">📅 صالحية 3 أشهر</div>
+          <div class="pkg-title">3 غسلات + 2 مجاناً</div>
+          <div class="pkg-subtitle">استمتع بـ 3 غسلات + 2 مجاناً</div>
+        </div>
+        <div class="pkg-icon-box">
+          <div class="pkg-number">3+</div>
+          <div class="pkg-free-badge">مجانا</div>
+        </div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-arrow">›</div>
+        <div class="pkg-info">
+          <div class="pkg-validity">📅 صالحية شهرين</div>
+          <div class="pkg-title">10 غسلات بسعر 8</div>
+          <div class="pkg-subtitle">وفّر أكثر مع الباقات الكبيرة</div>
+        </div>
+        <div class="pkg-icon-box">
+          <div class="pkg-number">10</div>
+          <div class="pkg-free-badge">وفّر</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bottom-nav">
+    <div class="nav-item">
+      <div class="nav-icon">👤</div>
+      حسابي
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">🎁</div>
+      الهدايا ♥
+    </div>
+    <div class="nav-item">
+      <div class="nav-icon">📅</div>
+      الحجوزات
+    </div>
+    <div class="nav-item active nav-home">
+      <div class="nav-icon">🏠</div>
+      الرئيسية
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
